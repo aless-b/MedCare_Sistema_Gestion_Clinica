@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img 
+                        src="MedCare-removebg-preview.png" 
+                        alt="Logo MedCare" 
+                        style="height: 120px; width: auto; object-fit: contain;"
+                    >
+                </div>
+                
+                <h1 class="login-title">Iniciar Sesión</h1>
+                <p class="login-subtitle">Accede a tu cuenta de gestión clínica</p>
+            </div>
+
+            <div id="login-message" class="login-message login-message-error" style="display: none;">
+                Correo o contraseña incorrectos. Inténtalo de nuevo.
+            </div>
+
+            <form id="login-form">
+                <div class="login-form-group">
+                    <label for="email" class="login-label">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        class="login-input" 
+                        placeholder="usuario@medcare.com"
+                        required
+                    >
+                </div>
+
+                <div class="login-form-group">
+                    <label for="password" class="login-label">Contraseña</label>
+                    
+                    <div class="password-wrapper" style="position: relative;">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            class="login-input" 
+                            placeholder="••••••••"
+                            required
+                            style="padding-right: 2.5rem;" >
+                        
+                        <button type="button" id="togglePassword" class="password-toggle-btn" aria-label="Mostrar contraseña">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" style="width: 1.25rem; height: 1.25rem;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">Iniciar Sesión</button>
+            </form>
+
+
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

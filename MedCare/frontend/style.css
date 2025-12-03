@@ -1,0 +1,1243 @@
+:root {
+    --clinic-bg: #F8FAFC;
+    --clinic-white: #FFFFFF;
+    --clinic-primary: #0EA5E9;
+    --clinic-primary-hover: #0284c7;
+    --clinic-text: #1b1f24;
+    --clinic-text-light: #64748B;
+    --clinic-border: #E2E8F0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #d4eaff;
+    background-image: 
+        radial-gradient(at 47% 33%, hsla(162, 100%, 97%, 0.219) 0, transparent 59%), 
+        radial-gradient(at 82% 65%, hsla(221, 90%, 80%, 0.064) 0, transparent 55%);
+}
+
+a {
+    text-decoration: none;
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px; 
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.main-header {
+    background-color: rgba(255, 255, 255, 0.627);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--clinic-border);
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.159), 0 2px 4px -1px rgba(0, 0, 0, 0.093);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem; 
+}
+
+.content-area {
+    flex-grow: 1;
+}
+
+.content-area .container {
+    padding-top: 2rem; 
+    padding-bottom: 2rem; 
+}
+
+.main-footer {
+    background-color: var(--clinic-white);
+    border-top: 1px solid var(--clinic-border);
+    margin-top: 3rem;
+}
+
+.main-footer .container {
+    padding-top: 1rem; 
+    padding-bottom: 1rem; 
+}
+
+.main-footer p {
+    text-align: center;
+    font-size: 0.875rem; 
+    color: var(--clinic-text-light);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-icon {
+    height: 2.5rem; 
+    width: 2.5rem; 
+}
+
+.logo-text {
+    margin-left: 0.5rem; 
+    font-size: 1.25rem; 
+    font-weight: 700;
+    color: var(--clinic-text);
+}
+
+.main-nav {
+    display: none; 
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    color: var(--clinic-text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.main-nav a:hover {
+    color: var(--clinic-primary);
+}
+
+.main-nav a.active {
+    color: var(--clinic-primary);
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.login-button {
+    background-color: var(--clinic-primary);
+    color: var(--clinic-white);
+    padding: 0.5rem 1rem; 
+    border-radius: 0.5rem; 
+    font-size: 0.875rem; 
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.login-button:hover {
+    background-color: var(--clinic-primary-hover);
+}
+
+.mobile-menu-button {
+    margin-left: 1rem; 
+    padding: 0.5rem; 
+    border-radius: 0.375rem; 
+    color: var(--clinic-text-light);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-button:hover {
+    color: var(--clinic-primary);
+    background-color: #F3F4F6;
+}
+
+.mobile-menu-button svg {
+    height: 1.5rem; 
+    width: 1.5rem; 
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.mobile-menu {
+    padding: 0.5rem 0.5rem 0.75rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; 
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 0.5rem 0.75rem; 
+    border-radius: 0.375rem; 
+    font-size: 1rem; 
+    font-weight: 500;
+    color: var(--clinic-text-light);
+    text-decoration: none;
+}
+
+.mobile-menu a:hover {
+    color: var(--clinic-primary);
+    background-color: #F9FAFB;
+}
+
+.mobile-menu a.active {
+    background-color: #E0F2FE; 
+    color: var(--clinic-primary);
+    font-weight: 600;
+}
+
+.page-title {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: var(--clinic-text);
+    margin-bottom: 1.5rem; 
+}
+
+.welcome-card {
+    background-color: rgba(255, 255, 255, 0.778);
+    padding: 1.5rem;
+    border-radius: 0.75rem; 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.19);
+    border: 1px solid var(--clinic-border);
+}
+
+.welcome-card h2 {
+    font-size: 1.5rem; 
+    font-weight: 600;
+    color: var(--clinic-text, #1b1f24);
+    margin-bottom: 1.5rem; 
+}
+
+.welcome-card p {
+    margin-top: 0.5rem; 
+    color: var(--clinic-text-light);
+}
+
+.welcome-card ul {
+    list-style-position: inside;
+    list-style-type: disc;
+    margin-top: 0.5rem; 
+    color: var(--clinic-text-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; 
+}
+
+.placeholder-grid {
+    margin-top: 2rem; 
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem; 
+}
+
+.placeholder-card {
+    background-color: white;
+    padding: 1.25rem; 
+    border-radius: 0.75rem; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--clinic-border);
+    opacity: 0.6;
+}
+
+.placeholder-card h3 {
+    font-weight: 600;
+    color: var(--clinic-text);
+}
+
+.placeholder-card p {
+    font-size: 0.875rem;
+    color: var(--clinic-text-light);
+    margin-top: 0.25rem;
+}
+
+.button {
+    padding: 0.75rem 1.5rem; 
+    border-radius: 0.5rem; 
+    font-size: 1rem; 
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+}
+
+.button-primary {
+    background-color: var(--clinic-primary);
+    color: var(--clinic-white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.button-primary:hover {
+    background-color: var(--clinic-primary-hover);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.button-primary:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.form-sub-header {
+    font-size: 0.875rem; 
+    color: var(--clinic-text-light);
+    margin-top: 0.25rem; 
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem; 
+}
+
+.form-grid-span-2 {
+    grid-column: span 1 / span 1;
+}
+
+.form-grid label {
+    display: block;
+    font-size: 0.875rem; 
+    font-weight: 500;
+    color: var(--clinic-text-light);
+    margin-bottom: 0.25rem;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--clinic-border, #E2E8F0);
+    border-radius: 0.5rem; 
+    background-color: var(--clinic-white, #FFFFFF);
+    color: var(--clinic-text, #1b1f24);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--clinic-primary, #0EA5E9);
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+}
+
+.register-button {
+    margin-top: 1.5rem; 
+}
+
+.hidden {
+    display: none;
+}
+
+
+.message-success {
+    padding: 1rem; 
+    background-color: #DCFCE7; 
+    color: #166534; 
+    border: 1px solid #86EFAC; 
+    border-radius: 0.5rem; 
+    margin-bottom: 1.5rem; 
+}
+.message-error {
+    padding: 1rem; 
+    background-color: #FEE2E2; 
+    color: #991B1B; 
+    border: 1px solid #FCA5A5; 
+    border-radius: 0.5rem; 
+    margin-bottom: 1.5rem; 
+}
+.message-loading {
+    padding: 1rem; 
+    background-color: #E0F2FE; 
+    color: #0369A1; 
+    border: 1px solid #7DD3FC; 
+    border-radius: 0.5rem; 
+    margin-bottom: 1.5rem; 
+}
+
+@media (min-width: 640px) {
+    .container {
+        padding-left: 1.5rem; 
+        padding-right: 1.5rem; 
+    }
+}
+
+@media (min-width: 768px) {
+    .main-nav {
+        display: flex;
+    }
+
+    .mobile-menu-button {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: none;
+    }
+
+    .placeholder-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid-span-2 {
+        grid-column: span 2 / span 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding-left: 2rem; 
+        padding-right: 2rem; 
+    }
+    
+    .placeholder-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+
+
+/* --- INICIA CÓDIGO PARA CONSULTA DE PACIENTES --- */
+
+/* 1. Controles (Barra de búsqueda y botón) */
+.patient-controls {
+    display: flex;
+    flex-direction: column; /* Apilados en móvil */
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-bar {
+    position: relative;
+    flex-grow: 1; /* Ocupa el espacio disponible */
+}
+
+/* Icono de lupa DENTRO del input de búsqueda */
+.search-bar .form-input {
+    /* Usamos el padding que ya tienes y sumamos espacio a la izquierda */
+    padding-left: 2.5rem; 
+    
+    /* SVG de la lupa (color #64748B, tu --clinic-text-light) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748B' class='w-5 h-5'%3E%3Cpath fill-rule='evenodd' d='M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z' clip-rule='evenodd' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0.75rem center; /* 0.75rem es tu padding horizontal */
+    background-size: 1.25rem 1.25rem;
+}
+
+.add-patient-button {
+    flex-shrink: 0; /* Evita que el botón se encoja */
+}
+
+/* 2. Barra de info "Showing 3 of 3" */
+.table-info-bar {
+    font-size: 0.875rem;
+    color: var(--clinic-text-light); /* Variable de tu CSS */
+    margin-bottom: 0.75rem;
+}
+
+/* 3. Wrapper para que la tabla sea responsive (scroll horizontal) */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    /* Usamos tus bordes para consistencia */
+    border: 1px solid var(--clinic-border);
+    border-radius: 0.5rem; 
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* Sombra sutil */
+}
+
+/* 4. Estilos de la tabla de pacientes */
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    /* min-width fuerza el scroll en pantallas pequeñas */
+    min-width: 800px; 
+}
+
+.patient-table th,
+.patient-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--clinic-border); /* Borde de tu CSS */
+    white-space: nowrap; /* Evita que el texto se parta en varias líneas */
+}
+
+.patient-table th {
+    color: var(--clinic-text-light); /* Variable de tu CSS */
+    font-weight: 600;
+    background-color: var(--clinic-bg); /* Fondo de tu CSS */
+}
+
+.patient-table td {
+    color: var(--clinic-text); /* Variable de tu CSS */
+}
+
+/* Quita el borde de la última fila para que se vea limpio */
+.patient-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 5. Botones de acciones (Editar, Ver, Admitir) */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Espacio entre botones */
+}
+
+.action-icon {
+    text-decoration: none;
+    font-size: 1.25rem; /* Hace los emojis (o iconos) más grandes */
+    color: var(--clinic-text-light);
+    transition: color 0.2s ease-in-out;
+}
+
+.action-icon:hover {
+    color: var(--clinic-primary); /* Color primario al pasar el mouse */
+}
+
+.action-icon.delete {
+    color: #DC2626; /* Rojo intenso */
+    transition: color 0.2s ease, transform 0.2s ease;
+    border:none; 
+    background:none; 
+    cursor:pointer; 
+    font-size: 1.2rem;
+}
+
+.action-icon.delete:hover {
+    color: #991B1B; /* Rojo más oscuro al pasar el mouse */
+    transform: scale(1.1); /* Pequeño efecto de zoom */
+    border-radius: 4px;
+}
+
+/* 6. Botón "Admit" pequeño */
+.button-small {
+    /* Reutiliza tus clases base y ajusta el tamaño */
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* 7. Ajustes responsivos */
+@media (min-width: 768px) {
+    .patient-controls {
+        flex-direction: row; /* Lado a lado en pantallas grandes */
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* --- ESTILOS PARA INPUTS DE FECHA Y HORA --- */
+
+/* Asegura que los inputs de fecha y hora tengan el mismo estilo base */
+input[type="date"],
+input[type="time"] {
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+/* Pinta el icono del calendario/reloj del color primario de la clínica */
+::-webkit-calendar-picker-indicator {
+    filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(180deg) brightness(118%) contrast(119%);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+
+/* --- ESTILOS PARA SELECTOR DE DÍAS --- */
+
+.days-selector {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+/* Escondemos el checkbox real */
+.day-option input[type="checkbox"] {
+    display: none;
+}
+
+
+/* Estilo del botón (Label) */
+.day-option {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--clinic-border);
+    background-color: var(--clinic-white);
+    color: var(--clinic-text-light);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    user-select: none; /* Evita que se seleccione el texto al hacer clic rápido */
+}
+
+/* Efecto Hover */
+.day-option:hover {
+    border-color: var(--clinic-primary);
+    color: var(--clinic-primary);
+}
+
+/* ESTILO CUANDO ESTÁ SELECCIONADO (El checkbox dentro está :checked) */
+.day-option:has(input:checked) {
+    background-color: var(--clinic-primary);
+    color: var(--clinic-white);
+    border-color: var(--clinic-primary);
+    box-shadow: 0 2px 4px rgba(14, 165, 233, 0.3);
+}
+
+
+
+
+
+
+
+
+/* ... (todo tu código anterior se queda igual) ... */
+
+/* ESTILO CUANDO ESTÁ SELECCIONADO (El checkbox dentro está :checked) */
+.day-option:has(input:checked) {
+    background-color: var(--clinic-primary);
+    color: var(--clinic-white);
+    border-color: var(--clinic-primary);
+    box-shadow: 0 2px 4px rgba(14, 165, 233, 0.3);
+}
+
+/* --- ESTILOS PARA MÓDULO DE EMERGENCIAS --- */
+
+/* Contenedor de los botones de modo (Paciente Existente vs Nuevo) */
+.mode-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+/* Botones grandes de selección de modo */
+.mode-btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--clinic-border);
+    background: var(--clinic-white);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    max-width: 200px;
+    transition: all 0.3s ease-in-out;
+    color: var(--clinic-text-light);
+}
+
+.mode-btn:hover {
+    border-color: var(--clinic-primary);
+    color: var(--clinic-primary);
+}
+
+/* Estado activo del botón de modo */
+.mode-btn.active {
+    border-color: var(--clinic-primary);
+    background-color: #E0F2FE; /* Azul muy claro */
+    color: var(--clinic-primary);
+    box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.2);
+}
+
+/* Secciones del formulario (ocultas por defecto) */
+.form-section { 
+    display: none; 
+}
+
+/* Sección activa (visible con animación) */
+.form-section.active { 
+    display: block; 
+    animation: fadeIn 0.3s ease-in-out; 
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn { 
+    from { 
+        opacity: 0; 
+        transform: translateY(5px);
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+    } 
+}
+
+
+
+
+
+
+/* =========================================
+   MEJORAS VISUALES: TABLAS Y TARJETAS
+   ========================================= */
+
+/* 1. MEJORA DEL RECUADRO (TARJETA PRINCIPAL) */
+.welcome-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 1rem; /* Bordes más redondeados */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); /* Sombra suave y moderna */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* 2. MEJORA DE LA TABLA */
+.table-responsive-wrapper {
+    border-radius: 0.75rem;
+    border: 1px solid var(--clinic-border);
+    overflow: hidden; /* Para que los bordes redondeados corten el contenido */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.patient-table {
+    border-collapse: separate; /* Necesario para bordes redondeados */
+    border-spacing: 0;
+}
+
+.patient-table thead th {
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-bottom: 2px solid var(--clinic-border);
+    font-weight: 700;
+}
+
+.patient-table tbody tr {
+    background-color: #FFFFFF;
+    transition: background-color 0.2s ease;
+}
+
+.patient-table tbody tr:hover {
+    background-color: #F0F9FF; /* Azul muy clarito al pasar el mouse */
+}
+
+.patient-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #F1F5F9;
+    color: #334155;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* Eliminar borde de la última fila */
+.patient-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 3. ETIQUETAS DE ESTADO (Badges) */
+/* Usa estas clases en tus TDs de estado para que se vean geniales */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px; /* Completamente redondo */
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* Colores específicos según el estado */
+.status-agendada {
+    background-color: #E0F2FE;
+    color: #0284C7;
+    border: 1px solid #BAE6FD;
+}
+
+.status-completada {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.status-cancelada {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+.status-pendiente { /* Para cobros */
+    background-color: #FEF3C7;
+    color: #D97706;
+    border: 1px solid #FDE68A;
+}
+
+.status-pagado { /* Para cobros */
+    background-color: #D1FAE5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+/* 4. BOTONES DE ACCIÓN EN TABLA (Iconos más limpios) */
+.action-buttons {
+    gap: 0.5rem;
+}
+
+.action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.action-icon:hover {
+    background-color: #F1F5F9;
+    transform: scale(1.1);
+}
+
+.action-icon.delete:hover {
+    background-color: #FEE2E2;
+    color: #EF4444;
+}
+
+.action-icon.view:hover {
+    background-color: #E0F2FE;
+    color: #0EA5E9;
+}
+
+/* 5. MEJORA ESPECÍFICA PARA FULLCALENDAR (El Calendario) */
+#calendar {
+    border: none;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.fc-toolbar-title {
+    color: var(--clinic-text);
+    font-weight: 700 !important;
+}
+
+.fc-button {
+    border-radius: 0.5rem !important;
+    font-weight: 500 !important;
+    text-transform: capitalize;
+}
+
+/* --- INICIA CÓDIGO PARA PÁGINA DE LOGIN --- */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: #d4eaff;
+    background-image: 
+        radial-gradient(at 47% 33%, hsla(162, 100%, 97%, 0.219) 0, transparent 59%), 
+        radial-gradient(at 82% 65%, hsla(221, 90%, 80%, 0.064) 0, transparent 55%);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-card {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--clinic-border);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+
+.login-logo-icon {
+    height: 3rem;
+    width: 3rem;
+    background-color: var(--clinic-primary);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clinic-white);
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.login-logo-text {
+    margin-left: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clinic-text);
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clinic-text);
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    color: var(--clinic-text-light);
+    font-size: 0.875rem;
+}
+
+.login-form-group {
+    margin-bottom: 1.25rem;
+}
+
+.login-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--clinic-text-light);
+    margin-bottom: 0.5rem;
+}
+
+.login-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--clinic-border);
+    border-radius: 0.5rem;
+    background-color: var(--clinic-white);
+    color: var(--clinic-text);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: var(--clinic-primary);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.login-input::placeholder {
+    color: #94A3B8;
+}
+
+.login-button {
+    width: 100%;
+    background-color: var(--clinic-primary);
+    color: var(--clinic-white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.login-button:hover {
+    background-color: var(--clinic-primary-hover);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.login-button:disabled {
+    background-color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--clinic-border);
+}
+
+.forgot-password {
+    color: var(--clinic-primary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.forgot-password:hover {
+    color: var(--clinic-primary-hover);
+    text-decoration: underline;
+}
+
+.login-message {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: none;
+}
+
+.login-message-error {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+.login-message-success {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.login-message-loading {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    border: 1px solid #7DD3FC;
+}
+
+/* --- Estilos para el botón de ver contraseña --- */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.75rem; /* Ajustar según tu padding */
+    top: 50%;
+    transform: translateY(-50%); /* Centrar verticalmente */
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748B; /* var(--clinic-text-light) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: color 0.2s;
+}
+
+.password-toggle-btn:hover {
+    color: #0EA5E9; /* var(--clinic-primary) */
+    background-color: #F1F5F9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.5rem;
+    }
+    
+    .login-page {
+        padding: 0.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .login-container {
+        max-width: 420px;
+    }
+}
+
+/* --- FINALIZA CÓDIGO PARA PÁGINA DE LOGIN --- */
+
+/* --- Estilos para Navbar Dinámico --- */
+.hidden { display: none !important; }
+
+/* Dropdown Usuario */
+.user-dropdown-container { position: relative; display: inline-block; }
+.user-profile-btn { display: flex; align-items: center; gap: 0.75rem; background: none; border: none; cursor: pointer; padding: 0.5rem; border-radius: 0.5rem; transition: background-color 0.2s; }
+.user-profile-btn:hover { background-color: #F1F5F9; }
+.user-avatar { width: 36px; height: 36px; background-color: var(--clinic-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem; }
+.user-info-text { text-align: left; display: none; }
+@media (min-width: 640px) { .user-info-text { display: block; } }
+.user-name { display: block; font-weight: 600; color: var(--clinic-text); font-size: 0.9rem; line-height: 1.2; }
+.user-role { display: block; font-size: 0.75rem; color: var(--clinic-text-light); text-transform: capitalize; }
+
+.dropdown-menu { position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background-color: white; border: 1px solid var(--clinic-border); border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); min-width: 200px; display: none; z-index: 1000; }
+.dropdown-menu.show { display: block; animation: fadeIn 0.2s ease-out; }
+.dropdown-item { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.75rem 1rem; text-align: left; background: none; border: none; color: var(--clinic-text); font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: background-color 0.2s; }
+.dropdown-item:hover { background-color: #F8FAFC; color: var(--clinic-primary); }
+.dropdown-item.logout:hover { background-color: #FEF2F2; color: #EF4444; }
+
+/* Animación */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.profile-container { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+.profile-card { background: white; border: 1px solid var(--clinic-border); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+.profile-header-bg { background-color: var(--clinic-primary); height: 100px; position: relative; }
+.profile-avatar-container { position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); }
+.profile-avatar-large { width: 80px; height: 80px; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--clinic-primary); border: 4px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.profile-body { padding: 3.5rem 2rem 2rem; text-align: center; }
+.profile-name { font-size: 1.5rem; font-weight: 700; color: var(--clinic-text); margin-bottom: 0.25rem; }
+.profile-role-badge { display: inline-block; background-color: #e0f2fe; color: #0284c7; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; margin-bottom: 1.5rem; }
+.profile-details { text-align: left; margin-top: 1.5rem; border-top: 1px solid var(--clinic-border); padding-top: 1.5rem; }
+.detail-item { margin-bottom: 1rem; }
+.detail-label { display: block; font-size: 0.875rem; color: var(--clinic-text-light); font-weight: 500; margin-bottom: 0.25rem; }
+.detail-value { font-size: 1rem; color: var(--clinic-text); font-weight: 500; }
+
+/* Ajustes específicos para el formulario de registro */
+.register-container {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+}
+        
+/* ESTILO MEJORADO PARA EL ENLACE DE VOLVER */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem; /* Espacio entre flecha y texto */
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--clinic-border);
+            border-radius: 0.5rem;
+            color: var(--clinic-text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(4px);
+        }        
+
+.back-link:hover {
+            color: var(--clinic-primary);
+            border-color: var(--clinic-primary);
+            transform: translateX(-4px); /* Pequeña animación hacia la izquierda */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        .back-link svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            transition: transform 0.2s ease;
+        }
+        
+        /* Animación extra para la flecha */
+        .back-link:hover svg {
+            transform: translateX(-2px);
+        }        
+
+/* Estilos auxiliares para el dashboard */
+#total-users-display { 
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clinic-text);
+    margin: 0.5rem 0;
+    line-height: 1;
+}
+
+#monthly-income-display { 
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clinic-text);
+    margin: 0.5rem 0;
+    line-height: 1;
+}
+
+.stat-card-label {
+    font-size: 0.875rem;
+    color: var(--clinic-text-light);
+}
+
+.stat-icon-bg {
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}  
+
+.hidden { display: none !important; }
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none; /* Oculto por defecto */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    width: 350px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- NUEVO: ESTILOS PARA LA BARRA DE FECHAS --- */
+        .date-filter-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--clinic-border);
+            flex-wrap: wrap;
+        }
+        .date-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .date-input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--clinic-text-light);
+        }
+        .date-control {
+            padding: 0.4rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.3rem;
+            font-family: inherit;
+            color: var(--clinic-text);
+        }

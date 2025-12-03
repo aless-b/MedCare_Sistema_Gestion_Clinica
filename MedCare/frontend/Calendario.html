@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Médico - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+    
+    <style>
+        /* Estilos específicos para el calendario */
+        #calendar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            min-height: 700px;
+        }
+        
+        .fc-toolbar-title { font-size: 1.5rem !important; color: var(--clinic-text); }
+        .fc-button-primary { background-color: var(--clinic-primary) !important; border-color: var(--clinic-primary) !important; }
+        .fc-button-primary:hover { background-color: var(--clinic-primary-hover) !important; }
+        .fc-event { cursor: pointer; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="main-layout">
+
+        <main class="content-area">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h1 class="page-title" style="margin-bottom: 0;">Calendario de Citas</h1>
+                    
+                    <div style="width: 300px;">
+                        <select id="filtro-doctor" class="form-select">
+                            <option value="">Ver todos los doctores</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="calendar"></div>
+            </div>
+
+            <!-- MODAL DE DETALLE DE CITA -->
+            <div id="modal-cita" class="modal-overlay hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; display: none; align-items: center; justify-content: center;">
+                <div class="modal-card" style="background: white; padding: 2rem; border-radius: 1rem; width: 90%; max-width: 500px; position: relative;">
+                    
+                    <!-- Encabezado -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+                        <h3 style="margin: 0; color: var(--clinic-text); font-size: 1.25rem;">Detalle de Cita</h3>
+                        <button id="btn-cerrar-modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+                    </div>
+
+                    <!-- Contenido Dinámico -->
+                    <div style="display: grid; gap: 1rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; color: #64748b; font-weight: 600;">PACIENTE</label>
+                            <p id="modal-paciente" style="font-size: 1.1rem; font-weight: 600; color: var(--clinic-primary); margin: 0;">...</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.85rem; color: #64748b; font-weight: 600;">FECHA Y HORA</label>
+                                <p id="modal-fecha" style="font-size: 1rem; color: var(--clinic-text); margin: 0;">...</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.85rem; color: #64748b; font-weight: 600;">ESTADO</label>
+                                <span id="modal-estado" style="padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;">...</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; color: #64748b; font-weight: 600;">DOCTOR / CONSULTORIO</label>
+                            <p id="modal-doctor" style="font-size: 1rem; color: var(--clinic-text); margin: 0;">...</p>
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; color: #64748b; font-weight: 600;">MOTIVO / NOTAS</label>
+                            <p id="modal-notas" style="font-size: 0.95rem; color: #475569; background: #f8fafc; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #e2e8f0; margin: 0;">...</p>
+                        </div>
+                    </div>
+
+                    <!-- Acciones -->
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button id="btn-ir-cita" class="button button-primary" style="font-size: 0.9rem;">Ver Edición Completa</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="Calendario.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

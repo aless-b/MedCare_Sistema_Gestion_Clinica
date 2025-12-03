@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+</head>
+<body>
+    <div class="main-layout">
+
+        <main class="content-area">
+            <div class="container">
+                <h1 class="page-title">Doctores</h1>
+
+            <a href="index.html" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Volver al Panel
+            </a>
+                <div class="welcome-card">
+                    
+                    <div class="patient-controls">
+                        <div class="search-bar">
+                            <input type="text" class="form-input" placeholder="Buscar doctor">
+                        </div>
+                        <div class="add-patient-button">
+                            <a href="Doctores.html" class="button button-primary">
+                                &#43; Nuevo Doctor
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-info-bar">
+                        <span id="conteo-doctores">Cargando...</span>
+                    </div>
+
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Especialidad</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Consultorio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-doctores-body">
+                            </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="modal-ver-doctor" class="modal-overlay hidden" style="display: none;">
+        <div class="modal-card" style="width: 500px; max-width: 95%;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+                <div>
+                    <h3 id="view-nombre" style="margin: 0; color: var(--clinic-text); font-size: 1.25rem;">Cargando...</h3>
+                    <span id="view-especialidad" style="color: var(--clinic-primary); font-weight: 600; font-size: 0.9rem;">...</span>
+                </div>
+                <button onclick="cerrarModalVer()" style="background: none; border: none; cursor: pointer; font-size: 1.5rem; color: #64748b;">&times;</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Cédula</label>
+                    <p id="view-cedula" style="font-weight: 500;">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Consultorio</label>
+                    <p id="view-consultorio" style="font-weight: 500;">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Teléfono</label>
+                    <p id="view-telefono">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Email</label>
+                    <p id="view-email" style="word-break: break-all;">-</p>
+                </div>
+            </div>
+
+            <div style="background-color: #f8fafc; padding: 1rem; border-radius: 0.5rem; border: 1px solid #e2e8f0;">
+                <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">Horario de Atención</label>
+                <p id="view-dias" style="margin-bottom: 0.25rem; font-weight: 500; color: var(--clinic-text);">Días: -</p>
+                <p id="view-horas" style="font-size: 0.9rem; color: var(--clinic-text-light);">Horas: -</p>
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: right;">
+                <button onclick="cerrarModalVer()" class="button" style="background-color: #f1f5f9; color: #475569;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="consulta_doctores.js" defer></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

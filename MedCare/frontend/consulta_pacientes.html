@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+</head>
+<body>
+    <div class="main-layout">
+
+        <main class="content-area">
+            <div class="container">
+                <h1 class="page-title">Pacientes</h1>
+
+            <a href="index.html" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Volver al Panel
+            </a>
+                <div class="welcome-card">
+                    
+                    <div class="patient-controls">
+                        <div class="search-bar">
+                            <input type="text" class="form-input" placeholder="Buscar paciente">
+                        </div>
+                        <div class="add-patient-button">
+                            <a href="Pacientes.html" class="button button-primary">
+                                &#43; Nuevo Paciente
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-info-bar">
+                        <span id="conteo-pacientes">Cargando...</span>
+                    </div>
+
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Fecha de nacimiento</th>
+                                <th>Género</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-pacientes-body">
+                            </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="modal-ver-paciente" class="modal-overlay hidden" style="display: none;">
+        <div class="modal-card" style="width: 600px; max-width: 95%;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+                <div>
+                    <h3 id="view-paciente-nombre" style="margin: 0; color: var(--clinic-text); font-size: 1.25rem;">Cargando...</h3>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                        <span id="view-paciente-edad" style="background-color: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">- Años</span>
+                        <span id="view-paciente-genero" style="background-color: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; text-transform: capitalize;">-</span>
+                    </div>
+                </div>
+                <button onclick="cerrarModalPaciente()" style="background: none; border: none; cursor: pointer; font-size: 1.5rem; color: #64748b;">&times;</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">CURP</label>
+                    <p id="view-paciente-curp" style="font-weight: 500;">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Fecha Nacimiento</label>
+                    <p id="view-paciente-fecha">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Teléfono</label>
+                    <p id="view-paciente-telefono">-</p>
+                </div>
+                <div>
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Email</label>
+                    <p id="view-paciente-email" style="word-break: break-all;">-</p>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Dirección</label>
+                    <p id="view-paciente-direccion">-</p>
+                </div>
+            </div>
+
+            <div style="background-color: #fff1f2; padding: 1rem; border-radius: 0.5rem; border: 1px solid #fecaca; margin-bottom: 1rem;">
+                <div style="display: flex; gap: 1rem;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 0.75rem; color: #991b1b; font-weight: 700; text-transform: uppercase;">Tipo de Sangre</label>
+                        <p id="view-paciente-sangre" style="font-weight: 600; color: #7f1d1d;">-</p>
+                    </div>
+                    <div style="flex: 2;">
+                        <label style="font-size: 0.75rem; color: #991b1b; font-weight: 700; text-transform: uppercase;">Alergias</label>
+                        <p id="view-paciente-alergias" style="color: #7f1d1d;">-</p>
+                    </div>
+                </div>
+                <div style="margin-top: 0.5rem;">
+                    <label style="font-size: 0.75rem; color: #991b1b; font-weight: 700; text-transform: uppercase;">Padecimiento Crónico</label>
+                    <p id="view-paciente-padecimiento" style="color: #7f1d1d;">-</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem; text-align: right;">
+                <button onclick="cerrarModalPaciente()" class="button" style="background-color: #f1f5f9; color: #475569;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="consulta_pacientes.js" defer></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

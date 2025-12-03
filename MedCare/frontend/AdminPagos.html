@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Pagos - MedCare</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--clinic-border);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: transparent;
+            color: var(--clinic-text-light);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: #eff6ff;
+            color: var(--clinic-primary);
+            border-color: #bfdbfe;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background-color: #f8fafc;
+            color: var(--clinic-text);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-layout">
+        
+        <main class="content-area">
+            <div class="container">
+                
+                <h1 class="page-title">Cuentas y Cobros</h1>
+
+                <a href="index.html" class="back-link" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #64748b; margin-bottom: 1rem; font-weight: 500;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Volver al Panel
+                </a>
+
+                <div class="date-filter-bar">
+                    <div class="date-input-group">
+                        <label for="fecha-inicio">Desde:</label>
+                        <input type="date" id="fecha-inicio" class="date-control">
+                    </div>
+                    <div class="date-input-group">
+                        <label for="fecha-fin">Hasta:</label>
+                        <input type="date" id="fecha-fin" class="date-control">
+                    </div>
+                    
+                    <button onclick="aplicarFiltroFechas()" class="button button-primary" style="padding: 0.4rem 1rem; font-size: 0.9rem;">
+                        Filtrar
+                    </button>
+                    
+                    <button onclick="limpiarFiltroFechas()" style="background: none; border: none; color: #64748b; cursor: pointer; text-decoration: underline; font-size: 0.85rem;">
+                        Limpiar
+                    </button>
+                </div>
+
+                <div id="resumen-ingresos" style="margin-bottom: 1.5rem; padding: 1rem; background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 600; color: #065f46;">💰 Total Ingresos (Pagados):</span>
+                    <span id="total-monto" style="font-size: 1.5rem; font-weight: 700; color: #059669;">Cargando...</span>
+                </div>
+
+                <div class="welcome-card">
+                    
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="cambiarFiltro('Pendiente', this)">
+                            ⏳ Cuentas por Cobrar
+                        </button>
+                        <button class="tab-btn" onclick="cambiarFiltro('Pagado', this)">
+                            ✅ Historial de Pagos
+                        </button>
+                        <button class="tab-btn" onclick="cambiarFiltro('Cancelado', this)">
+                            🚫 Cancelados
+                        </button>
+                    </div>
+
+                    <div class="table-responsive-wrapper">
+                        <table class="patient-table">
+                            <thead>
+                                <tr>
+                                    <th>Paciente</th>
+                                    <th>Concepto / Servicio</th>
+                                    <th>Fecha</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-cobros-body">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: #64748b;">
+                                        Cargando información financiera...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="modal-pago" class="modal-overlay">
+        <div class="modal-card">
+            <h3 style="margin-top: 0; color: var(--clinic-text); margin-bottom: 0.5rem;">Registrar Pago</h3>
+            
+            <div style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid #e2e8f0;">
+                <span style="display: block; font-size: 0.85rem; color: #64748b; margin-bottom: 0.25rem;">Total a Cobrar</span>
+                <strong id="modal-monto-display" style="color: var(--clinic-primary); font-size: 1.75rem;">$0.00</strong>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--clinic-text-light);">Método de Pago</label>
+                <select id="modal-metodo" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; background: white; font-size: 1rem;">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta de Crédito/Débito</option>
+                    <option value="Transferencia">Transferencia</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button id="btn-cancelar-pago" style="background: #f1f5f9; color: #64748b; border: none; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; flex: 1;">Cancelar</button>
+                <button id="btn-confirmar-pago" style="background: var(--clinic-primary); color: white; border: none; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; flex: 1; box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.2);">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="navbar.js"></script>
+    <script src="AdminPagos.js"></script>
+
+    <script>
+        // Función de pestañas
+        function cambiarFiltro(estado, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Llamar a la función principal definida en AdminPagos.js
+            if (typeof cargarCobros === 'function') {
+                cargarCobros(estado);
+            }
+        }
+    </script>
+
+</body>
+</html>

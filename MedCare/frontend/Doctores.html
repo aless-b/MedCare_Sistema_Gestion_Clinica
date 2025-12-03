@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Doctor - MedCare</title>
+    
+    <!-- Enlace a la hoja de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fuente Inter de Google Fonts (Mantenida del archivo anterior) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="main-layout">
+
+        <!-- Área de Contenido Principal -->
+        <main class="content-area">
+            <div class="container">
+
+                <h1 class="page-title">Doctores</h1>
+                
+        <a href="consulta_doctores.html" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Volver
+        </a>
+
+                <!-- Tarjeta principal - Clase .welcome-card de MedCare -->
+                <div class="welcome-card" style="border-top: 5px solid #0284c7;">
+                    
+                    <h2>Registro de Nuevo Doctor</h2>
+                    <p class="form-sub-header" style="color: var(--clinic-text-light); margin-bottom: 1.5rem; font-weight: 400;">
+                        Formulario para registrar nuevos médicos en el sistema.
+                    </p>
+
+
+                    <!-- Div para mostrar mensajes de éxito o error -->
+                    <div id="message-container" class="hidden"></div>
+
+                    <!-- Formulario de Registro - Clases de MedCare -->
+                    <form id="doctorForm" action="#" method="POST">
+                        
+                        <div class="form-grid">
+                            
+                            <!-- Nombre Completo -->
+                            <div class="form-grid-span-2">
+                                <label for="nombre_completo">Nombre Completo</label>
+                                <input type="text" name="nombre_completo" id="nombre_completo" required class="form-input">
+                            </div>
+                            
+                            <!-- Especialidad -->
+                            <div>
+                                <label for="especialidad">Especialidad</label>
+                                <input type="text" name="especialidad" id="especialidad" required class="form-input" placeholder="Ej. Cardiología">
+                            </div>
+                            
+                            <!-- Cédula Profesional -->
+                            <div>
+                                <label for="cedula">Cédula Profesional</label>
+                                <input type="text" name="cedula" id="cedula" required class="form-input" placeholder="Ej. 12345678">
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" name="telefono" id="telefono" required class="form-input">
+                            </div>
+
+                            <!-- Correo Electrónico -->
+                            <div>
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" name="email" id="email" class="form-input" placeholder="ejemplo@correo.com" required>
+                            </div>
+                            
+                            <!-- Consultorio -->
+                            <div>
+                                <label for="consultorio">Consultorio</label>
+                                <input type="text" name="consultorio" id="consultorio" class="form-input" placeholder="Ej. 210A">
+                            </div>
+
+                            <!-- Días de Atención -->
+                            <div class="form-grid-span-2"> <label>Días de Atención</label>
+                                
+                                <div class="days-selector">
+                                    <label class="day-option"><input type="checkbox" value="Lunes"> Lun</label>
+                                    <label class="day-option"><input type="checkbox" value="Martes"> Mar</label>
+                                    <label class="day-option"><input type="checkbox" value="Miércoles"> Mié</label>
+                                    <label class="day-option"><input type="checkbox" value="Jueves"> Jue</label>
+                                    <label class="day-option"><input type="checkbox" value="Viernes"> Vie</label>
+                                    <label class="day-option"><input type="checkbox" value="Sábado"> Sáb</label>
+                                    <label class="day-option"><input type="checkbox" value="Domingo"> Dom</label>
+                                </div>
+
+                                <input type="hidden" name="horario_dias" id="horario_dias" required>
+                            </div>
+
+                            <!-- Hora de Inicio -->
+                            <div>
+                                <label for="horario_inicio">Hora de Inicio</label>
+                                <input type="time" name="horario_inicio" id="horario_inicio" class="form-input" required>
+                            </div>
+                            
+                            <!-- Hora de Fin -->
+                            <div>
+                                <label for="horario_fin">Hora de Fin</label>
+                                <input type="time" name="horario_fin" id="horario_fin" class="form-input" required>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Botón de Envío - Estilo MedCare -->
+                        <div class="register-button" style="margin-top: 2rem; text-align: right;">
+                            <button type="submit" id="submitButton" class="button button-primary">
+                                Registrar Doctor
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Pie de Página (Footer) -->
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script para interactividad (ej. menú móvil) -->
+    <script src="doctores.js"> </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Usuario - MedCare</title>
+    <!-- Reutilizamos tu hoja de estilos principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page"> <!-- Reutilizamos el fondo del login -->
+    
+    <div class="register-container">
+        <!-- Enlace para volver al panel principal (Con ícono SVG) -->
+        <a href="index.html" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            Volver al Panel
+        </a>
+
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img 
+                        src="MedCare-removebg-preview.png" 
+                        alt="Logo MedCare" 
+                        style="height: 60px; width: auto; object-fit: contain;"
+                    >
+                </div>
+                <h1 class="login-title">Registrar Usuario</h1>
+                <p class="login-subtitle">Crear una nueva cuenta para el personal</p>
+            </div>
+
+            <!-- Mensajes de feedback -->
+            <div id="register-message" class="login-message" style="display: none;"></div>
+
+            <form id="register-form">
+                
+                <!-- Nombre Completo -->
+                <div class="login-form-group">
+                    <label for="nombre" class="login-label">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        id="nombre" 
+                        class="login-input" 
+                        placeholder="Ej. Juan Pérez" 
+                        required
+                    >
+                </div>
+
+                <!-- Correo Electrónico -->
+                <div class="login-form-group">
+                    <label for="email" class="login-label">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="login-input" 
+                        placeholder="usuario@medcare.com" 
+                        required
+                    >
+                </div>
+
+                <!-- Selector de Rol -->
+                <div class="login-form-group">
+                    <label for="rol" class="login-label">Asignar Rol</label>
+                    <select id="rol" class="login-input" required style="background-color: white;">
+                        <option value="" disabled selected>Seleccione un rol...</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="recepcionista">Recepcionista</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <div id="doctor-select-container" class="login-form-group hidden">
+                    <label for="doctor-select" class="login-label">Vincular con Doctor Existente</label>
+                    <select id="doctor-select" class="login-input" style="background-color: white;">
+                        <option value="" disabled selected>Cargando doctores...</option>
+                    </select>
+                    <p style="font-size: 0.75rem; color: #64748b; margin-top: 5px;">
+                        * Esto vinculará la cuenta de usuario con la información médica del doctor.
+                    </p>
+                </div>
+
+                <!-- Contraseña -->
+                <div class="login-form-group">
+                    <label for="password" class="login-label">Contraseña Temporal</label>
+                    <div class="password-wrapper" style="position: relative;">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="login-input" 
+                            placeholder="••••••••" 
+                            required
+                            style="padding-right: 2.5rem;"
+                        >
+                        <!-- Botón ojo para ver contraseña -->
+                        <button type="button" id="togglePassword" class="password-toggle-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 1.25rem; height: 1.25rem;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">Crear Usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergencias - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div class="main-layout">
+
+        <main class="content-area">
+            <div class="container">
+                <h1 class="page-title" style="color: #ef4444;">Ingreso a Urgencias</h1>
+
+            <a href="index.html" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Volver al Panel
+            </a>
+                
+                <div class="welcome-card" style="border-top: 5px solid #ef4444;">
+                    
+                    <div class="mode-selector">
+                        <button type="button" class="mode-btn active" onclick="setMode('existente')">
+                            👤 Paciente Registrado
+                        </button>
+                        <button type="button" class="mode-btn" onclick="setMode('nuevo')">
+                            ➕ Nuevo Ingreso (Rápido)
+                        </button>
+                    </div>
+
+                    <div id="message-container" class="hidden"></div>
+
+                    <form id="emergenciaForm">
+                        
+                        <div id="sec-existente" class="form-section active">
+                            <div class="form-grid">
+                                <div class="form-grid-span-2">
+                                    <label>Buscar Paciente</label>
+                                    <select id="pacienteSelect" class="form-select">
+                                        <option value="">Cargando lista...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sec-nuevo" class="form-section">
+                            <div class="form-grid">
+                                <div>
+                                    <label>Nombre Completo</label>
+                                    <input type="text" id="nombre_nuevo" class="form-input">
+                                </div>
+                                <div>
+                                    <label>Fecha Nacimiento (Aprox si no se sabe)</label>
+                                    <input type="date" id="fecha_nac_nuevo" class="form-input">
+                                </div>
+                                <div>
+                                    <label>Género</label>
+                                    <select id="genero_nuevo" class="form-select">
+                                        <option value="Desconocido">Desconocido</option>
+                                        <option value="Masculino">Masculino</option>
+                                        <option value="Femenino">Femenino</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr style="margin: 2rem 0; border-color: #e2e8f0;">
+
+                        <h3 style="margin-bottom: 1rem; color: #ef4444;">Datos Clínicos Iniciales</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-grid-span-2">
+                                <label>Doctor de Guardia</label>
+                                <select id="doctorSelect" class="form-select" required>
+                                    <option value="">Cargando doctores...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-grid-span-2">
+                                <label>Motivo de Ingreso</label>
+                                <input type="text" id="motivo" class="form-input" placeholder="Ej: Dolor torácico, Accidente automovilístico..." required>
+                            </div>
+
+                            <div>
+                                <label>Presión Arterial</label>
+                                <input type="text" id="presion" class="form-input" placeholder="120/80">
+                            </div>
+                            <div>
+                                <label>Temperatura (°C)</label>
+                                <input type="number" id="temp" class="form-input" placeholder="36.5" step="0.1">
+                            </div>
+                            <div>
+                                <label>Pulso (lpm)</label>
+                                <input type="number" id="pulso" class="form-input" placeholder="80">
+                            </div>
+                            <div>
+                                <label>Sat. Oxígeno (%)</label>
+                                <input type="number" id="oxi" class="form-input" placeholder="98">
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; text-align: right;">
+                            <button type="submit" id="btnSubmit" class="button" style="background-color: #ef4444; color: white;">
+                                🚨 Registrar Ingreso
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 - MedCare Sistema Clínico</p>
+        </div>
+    </footer>
+
+    <script src="Emergencias.js"></script>
+    <script>
+        // Lógica visual para cambiar pestañas
+        function setMode(mode) {
+            // Estilos botones
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Mostrar secciones
+            document.getElementById('sec-existente').classList.remove('active');
+            document.getElementById('sec-nuevo').classList.remove('active');
+            document.getElementById(`sec-${mode}`).classList.add('active');
+
+            // Guardar modo en atributo del form para leerlo en JS
+            document.getElementById('emergenciaForm').dataset.mode = mode;
+        }
+        // Inicializar modo
+        document.getElementById('emergenciaForm').dataset.mode = 'existente';
+    </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

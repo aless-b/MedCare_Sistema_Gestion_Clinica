@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Citas - MedCare</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-layout">
+
+        <header class="main-header">
+            </header>
+
+        <main class="content-area">
+            <div class="container">
+
+                <h1 class="page-title">Citas Médicas</h1>
+                
+            <a href="ConsultasCitas.html" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Volver
+            </a>
+
+                <div class="welcome-card" style="border-top: 5px solid #0284c7;">
+                    
+                    <h2>Agendar Nueva Cita</h2>
+                    <p class="form-sub-header" style="color: var(--clinic-text-light); margin-bottom: 1.5rem; font-weight: 400;">
+                        Complete los campos para registrar una nueva cita.
+                    </p>
+
+                    <div id="message-container" class="hidden"></div>
+
+                    <form id="citasForm" action="#" method="POST">
+                        
+                        <div class="form-grid">
+                            
+                            <div>
+                                <label for="paciente">Paciente</label>
+                                <select id="paciente" name="paciente" class="form-select" required>
+                                    <option value="">- Cargando pacientes... -</option>
+                                    </select>
+                            </div>
+                            
+                            <div>
+                                <label for="doctor">Doctor</label>
+                                <select id="doctor" name="doctor" class="form-select" required>
+                                    <option value="">- Cargando doctores... -</option>
+                                    </select>
+                            </div>
+                            
+                            <div>
+                                <label for="consultorio">Consultorio</label>
+                                <input type="text" name="consultorio" id="consultorio" class="form-input" placeholder="Se asigna al elegir doctor" readonly>
+                            </div>
+
+                            <div>
+                                <label for="fecha">Fecha</label>
+                                <input type="date" name="fecha" id="fecha" class="form-input" required>
+                            </div>
+
+                            <div>
+                                <label for="hora">Hora</label>
+                                <input type="time" name="hora" id="hora" class="form-input" required>
+                            </div>
+                            
+                            <div>
+                                <label for="estado">Estado</label>
+                                <select id="estado" name="estado" class="form-select" required>
+                                    <option value="agendada" selected>Agendada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                    <option value="completada">Completada</option>
+                                </select>
+                            </div>
+
+                            <div class="form-grid-span-2">
+                                <label for="motivo">Motivo de la Cita</label>
+                                <input type="text" name="motivo" id="motivo" class="form-input" placeholder="Ej. Consulta de seguimiento, revisión anual..." required>
+                            </div>
+
+                            <div class="form-grid-span-2">
+                                <label for="notas">Notas (Opcional)</label>
+                                <textarea name="notas" id="notas" class="form-input" placeholder="Añadir notas o comentarios..."></textarea>
+                            </div>
+
+                        </div>
+                        
+                        <div class="register-button" style="margin-top: 2rem; text-align: right;">
+                            <button type="submit" id="submitButton" class="button button-primary">
+                                Agendar Cita
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="CitasMedicas.js"></script>
+    <script src="navbar.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Clínica - MedCare</title>
+    
+    <!-- Enlace a la hoja de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+
+    <style>
+        .fc-list-event-dot { border-color: var(--clinic-primary); }
+        .fc-list-day-cushion { background-color: #f1f5f9 !important; }
+    </style>
+
+</head>
+<body>
+
+    <div class="main-layout">
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="content-area">
+            <div class="container">
+                
+                <h1 class="page-title">
+                    Hola, <span id="welcome-name" style="color: var(--clinic-primary);">Visitante</span>
+                </h1>
+
+                <!-- Tarjeta de Bienvenida -->
+                <div class="welcome-card">
+                    <h2 id="welcome-role-title">Panel de Control</h2>
+                    <p id="welcome-message">Inicia sesión para acceder a los módulos del sistema.</p>
+                    
+                    <!-- Lista de acciones rápidas (se llena con JS según rol) -->
+                    <ul id="quick-actions" style="margin-top: 1rem; list-style-position: inside;"></ul>
+                </div>
+
+                 <!-- DASHBOARD RECEPCIÓN -->
+                <div id="dashboard-recepcion" class="welcome-card hidden" style="margin-top: 2rem; border-left: 5px solid #8b5cf6;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0; color: #5b21b6;">📅 Agenda del Día</h3>
+                        <a href="Calendario.html" style="font-size: 0.85rem; color: #8b5cf6; text-decoration: none; font-weight: 600;">Ver calendario completo &rarr;</a>
+                    </div>
+                    
+                    <div id="calendar-dashboard" style="min-height: 300px;"></div>
+                </div>
+
+                <!-- DASHBOARD DOCTOR -->
+                <div id="dashboard-doctor" class="hidden" style="margin-top: 2rem;">
+    
+                    <div class="welcome-card" style="margin-bottom: 1.5rem; border-left: 5px solid #0EA5E9; background: #F0F9FF;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h3 style="margin: 0; color: #0369A1; font-size: 1.1rem;">📅 Citas Programadas para Hoy</h3>
+                                <p style="margin: 0.25rem 0 0; color: #0c4a6e; font-size: 0.9rem;">Pacientes que debes atender el día de hoy.</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span id="doc-citas-count" style="display: block; font-size: 2.5rem; font-weight: 700; color: #0284C7; line-height: 1;">0</span>
+                                <span style="font-size: 0.8rem; font-weight: 600; color: #0ea5e9; text-transform: uppercase;">Citas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="welcome-card" style="border-left: 5px solid #0EA5E9;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="margin: 0; color: #0369A1;">Mi Agenda del Día</h3>
+                            <a href="Calendario.html" style="font-size: 0.85rem; color: #0284c7; text-decoration: none; font-weight: 600;">
+                                Ver mes completo &rarr;
+                            </a>
+                        </div>
+                        
+                        <div id="calendar-doctor-day" style="min-height: 300px;"></div>
+                    </div>
+
+                </div>
+
+                <!-- Grid de Módulos -->
+                <div class="placeholder-grid" id="modules-grid">
+                    
+                    <!-- === TARJETA DE GESTIÓN DE USUARIOS (EXCLUSIVA ADMIN) === -->
+                    <!-- Nota la clase 'hidden': JS la quitará si eres admin -->
+                    <div class="placeholder-card hidden" id="card-users-mgmt" style="border-left: 4px solid var(--clinic-primary);">
+                        <h3>Gestión de Usuarios</h3>
+                        <p style="margin-bottom: 1rem;">Registrar nuevo personal.</p>
+                        <a href="register.html" class="button button-primary" style="text-decoration: none; font-size: 0.85rem; padding: 0.5rem 1rem;">
+                            Ir al Registro →
+                        </a>
+                        <br><br>
+                        <a href="usuarios.html" class="button button-primary" style="text-decoration: none; font-size: 0.85rem; margin-top:3px; padding: 0.5rem 1rem;">
+                            Consultar usuarios →
+                        </a>
+                    </div>
+                    <!-- ======================================================= -->
+                     <!-- TOTAL DE USUARIOS (Solo Admin) -->
+                    <div class="placeholder-card hidden" id="card-total-users" style="border-left: 4px solid #10b981;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <h3 style="color: #047857;">Total Usuarios</h3>
+                            <div class="stat-icon-bg" style="background: #d1fae5; color: #059669;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            </div>
+                        </div>
+                        <!-- Aquí se inyecta el número -->
+                        <p class="stat-card-value" id="total-users-display">...</p>
+                        <p class="stat-card-label">Registrados en base de datos</p>
+                    </div>
+                    <!-- ======================================================= -->
+                    <!-- INGRESOS MENSUALES (Solo Admin) -->
+                    <div class="placeholder-card hidden" id="card-monthly-income" style="border-left: 4px solid #f59e0b;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <h3 style="color: #b45309;">Ingresos (Mes)</h3>
+                            <div class="stat-icon-bg" style="background: #fef3c7; color: #d97706;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+                        
+                        <p class="stat-card-value" id="monthly-income-display">$0.00</p>
+                        <p class="stat-card-label">Facturado este mes</p>
+                        
+                        <a href="AdminPagos.html" style="display: inline-block; margin-top: 0.5rem; font-size: 0.85rem; color: #d97706; text-decoration: none; font-weight: 500;">
+                            Ver detalles &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script Principal -->
+    <script src="index.js"></script>
+
+    <!-- SCRIPT CLAVE: ESTE CARGA EL NAVBAR -->
+    <script src="navbar.js"></script>
+    
+    <!-- Script Menú Móvil -->
+    <script>
+        document.querySelector('.mobile-menu-button')?.addEventListener('click', () => {
+            document.querySelector('.mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

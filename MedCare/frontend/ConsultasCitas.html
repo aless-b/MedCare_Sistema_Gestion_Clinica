@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Citas - MedCare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-layout">
+
+        <main class="content-area">
+            <div class="container">
+                <h1 class="page-title">Citas Médicas</h1>
+                
+            <a href="index.html" class="back-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Volver al Panel
+            </a>
+
+                <div class="welcome-card">
+                    
+                    <div class="patient-controls" style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                        <div class="search-bar" style="flex-grow: 1; margin-right: 1rem;">
+                            <input type="text" class="form-input" placeholder="Buscar por paciente o doctor..." id="buscador">
+                        </div>
+                        <div class="add-patient-button">
+                            <a href="CitasMedicas.html" class="button button-primary">
+                                &#43; Nueva Cita
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-info-bar">
+                        <span id="conteo-citas">Cargando citas...</span>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="patient-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="text-align: left; border-bottom: 1px solid #e2e8f0;">
+                                    <th style="padding: 1rem;">Fecha</th>
+                                    <th style="padding: 1rem;">Hora</th>
+                                    <th style="padding: 1rem;">Paciente</th>
+                                    <th style="padding: 1rem;">Doctor</th>
+                                    <th style="padding: 1rem;">Estado</th>
+                                    <th style="padding: 1rem;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-citas-body">
+                                </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="container">
+                <p>&copy; 2025 - MedCare Sistema Clínico</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="ConsultasCitas.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>
